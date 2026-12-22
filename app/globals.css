@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* "Lilac build journal": purple ink on white paper */
+@theme {
+  --color-ink: #2e1a47;       /* body text */
+  --color-grape: #683d91;     /* headings, drawing lines, primary button */
+  --color-violet: #9b72cf;    /* interactive accents, focus, handwriting */
+  --color-lilac: #c9b3ec;     /* stronger hairline */
+  --color-lavender: #e8ddf8;  /* hairlines, soft fills */
+  --color-mist: #faf7fe;      /* plates, code paper */
+  --color-blush: #f8dceb;     /* highlights only */
+
+  /* wire colours: functional, used only in the wiring diagram */
+  --color-wire-red: #e04848;
+  --color-wire-black: #2b2433;
+  --color-wire-orange: #f08a24;
+  --color-wire-blue: #3b7be0;
+  --color-wire-bridge: #9b72cf;
+  --color-wire-pink: #d2489a;
+
+  --font-display: var(--font-young-serif), Georgia, serif;
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2.5px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-blush);
+  }
+}
+
+/* ---------- butterfly flapping: two wings, two pivots, opposite directions ---------- */
+@keyframes flap-left {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes flap-right {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+.wing-left,
+.wing-right {
+  transform-box: view-box;
+  transition: transform 0.5s ease;
+}
+.flapping .wing-left { animation: flap-left 1.6s ease-in-out infinite; }
+.flapping .wing-right { animation: flap-right 1.6s ease-in-out infinite; }
+
+/* a new Shell line "types" itself in */
+@keyframes type-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.type-in { animation: type-in 0.45s steps(18, end) both; }
+
+/* wiring diagram: wires crossfade when the configuration changes */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flapping .wing-left,
+  .flapping .wing-right {
+    animation-duration: 4s;
+    animation-iteration-count: 2;
+  }
+  .type-in,
+  .fade-in { animation: none; }
+}
+
+/* code highlighting */
+.tok-comment { color: #85799a; font-style: italic; }
+.tok-string { color: #b03a7a; }
+.tok-keyword { color: #683d91; font-weight: 700; }
+.tok-number { color: #a3560a; }
+.tok-builtin { color: #2f6fb3; }
+.tok-def { color: #1f7a5c; font-weight: 700; }
+.tok-const { color: #5b3c8c; }
+
+/* show code exactly as typed: no "<=" -> "≤" ligatures (beginners may retype it) */
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
